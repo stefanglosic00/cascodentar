@@ -1,26 +1,92 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Premium medical-fintech tokens (from HOMEPAGE_MOCKUP.md) */
+  --background: #fafbfc;
+  --foreground: #0b1220;
+
+  --surface: #ffffff;
+  --surface-subtle: #f2f5f8;
+  --border: #e5eaf0;
+
+  --text: #0b1220;
+  --text-2: #425066;
+  --text-3: #66768e;
+
+  --accent: #0ea5a4;
+  --accent-hover: #0a8b8a;
+  --accent-tint: #d9f5f4;
+
+  --shadow-sm: 0 1px 2px rgba(11, 18, 32, 0.06);
+  --shadow-md: 0 8px 24px rgba(11, 18, 32, 0.08);
+  --ring: 0 0 0 4px rgba(14, 165, 164, 0.22);
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: var(--surface);
+  --color-surface-subtle: var(--surface-subtle);
+  --color-border: var(--border);
+  --color-text: var(--text);
+  --color-text-2: var(--text-2);
+  --color-text-3: var(--text-3);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-tint: var(--accent-tint);
+  --shadow-sm: var(--shadow-sm);
+  --shadow-md: var(--shadow-md);
+  --ring-accent: var(--ring);
+  --font-sans: var(--font-sans);
 }
 
 body {
   background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  font-family: var(--font-sans), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Arial, "Noto Sans", "Apple Color Emoji",
+    "Segoe UI Emoji";
+}
+
+/* Ensure Tailwind v4 token classes stay readable even if used */
+.text-text,
+.text-text-2,
+.text-text-3 {
+  color: var(--text);
+}
+
+.text-text-2 {
+  color: var(--text-2);
+}
+
+.text-text-3 {
+  color: var(--text-3);
+}
+
+.bg-surface {
+  background: var(--surface);
+}
+
+.bg-surface-subtle {
+  background: var(--surface-subtle);
+}
+
+.border-border {
+  border-color: var(--border);
+}
+
+/* Selection + focus (subtle) */
+::selection {
+  background: color-mix(in oklab, var(--accent) 18%, white);
+}
+
+*:focus-visible {
+  outline: none;
+  box-shadow: var(--ring);
+  border-radius: 12px;
+}
+
+/* Sticky bottom CTA safe-area padding */
+.safe-bottom {
+  padding-bottom: env(safe-area-inset-bottom);
 }
