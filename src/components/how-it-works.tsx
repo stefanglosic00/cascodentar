@@ -65,7 +65,6 @@ export function HowItWorks() {
                   Perioadă contractuală: <span className="font-semibold text-slate-700">10 ani</span>.
                 </div>
               </div>
-
             </div>
 
             {/* Right: visual + steps */}

@@ -77,7 +77,6 @@ export function Hero() {
                 </div>
               </a>
             </div>
-
           </div>
         </div>
       </Container>
